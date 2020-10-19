@@ -6,6 +6,35 @@ StyleR works with provided attributes which handled by library or module which i
 
 StyleR comes with many useful attributes. But holding dependency to any library we didn't added them but we'll show you to implement your view binders too.
 
+* Any View:
+
+```bourne
+"style": Style name which provides by styles.json
+"backgroundColor": View background color from colors.json
+"pressedBackgroundColor": View pressed background color from colors.json
+"disabledBackgroundColor": View disabled background color from colors.json
+"backgroundRadius": View background corner radius in dp
+"backgroundBorderWidth": View border width in dp
+"elevation": View elevation in dp
+```
+
+* Any View extends Text View (Thus can be use for buttons too):
+
+```bourne
+"style": Style name which provides by styles.json
+"textSize": Text size in sp
+"fontName": Font name which is under assets folder
+"textColor": Text color from colors.json
+"disabledTextColor": Disabled text color from colors.json
+"pressedTextColor": Pressed text color from colors.json
+```
+
+* Button:
+
+```bourne
+"style": Style name which provides by styles.json
+```
+
 ## Implement Your Attributes
 
 StyleR has scoped function to call for expanding itself by developer. If you pass the viewSetter function when initializing the StyleR you can add your view binders to project.
