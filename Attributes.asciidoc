@@ -1,0 +1,55 @@
+# What is?
+
+StyleR works with provided attributes which handled by library or module which implements the StyleR. For example StyleR provides some of view attributes like background color. To create and set a background drawable to a view use "backgroundColor" and other attributes. If you want to use it for card view implement your own code for it.
+
+## Included Attributes
+
+StyleR comes with many useful attributes. But holding dependency to any library we didn't added them but we'll show you to implement your view binders too.
+
+## Implement Your Attributes
+
+StyleR has scoped function to call for expanding itself by developer. If you pass the viewSetter function when initializing the StyleR you can add your view binders to project.
+
+```kotlin
+class AppStyleR {
+
+    fun initialize(resources: Resources) {
+        val type = object : TypeToken<HashMap<String, List<HashMap<String, String>>>>() {}.type
+        val typeBasic = object : TypeToken<HashMap<String, String>>() {}.type
+        val typeStyle = object : TypeToken<HashMap<String, HashMap<String, String>>>() {}.type
+        StyleRProvider.initialize(
+            Gson().fromJson(resources.getRawTextFile(R.raw.styler), type),
+            Gson().fromJson(resources.getRawTextFile(R.raw.colors), typeBasic),
+            Gson().fromJson(resources.getRawTextFile(R.raw.styles), typeStyle)
+        ) { view: View, hashMap: HashMap<String, String> ->
+            (view as? CardView)?.setStyleR(hashMap)
+        }
+    }
+}
+```
+This line calls from the link:https://github.com/mayuce/StyleR/blob/master/app/src/main/java/com/labters/stylerdemo/StyleRApp.kt[Application class]. When card views is processing your CardView.setStyleR() function will be invoked by this. Here is the example CardViewBinder extension
+
+```kotlin
+class CardViewBinder {
+    companion object {
+        const val ATTR_STYLE = "style"
+        const val ATTR_CARD_BACKGROUND_COLOR = "cardBackgroundColor"
+        const val ATTR_CARD_ELEVATION = "cardElevation"
+
+        fun CardView.setStyleR(map: HashMap<String, String>) {
+            StyleRProvider.getColor(map[ATTR_CARD_BACKGROUND_COLOR])?.let {
+                setCardBackgroundColor(Color.parseColor(it))
+            }
+            map[ATTR_CARD_ELEVATION]?.toFloatOrNull()?.let {
+                cardElevation = it
+            }
+        }
+    }
+}
+```
+
+You can add more view binders as shown in the sample app. 
+
+link:https://github.com/mayuce/StyleR/blob/master/app/src/main/java/com/labters/stylerdemo/styler/CardViewBinder.kt[CardViewBinder.kt]
+
+link:https://github.com/mayuce/StyleR/blob/master/app/src/main/java/com/labters/stylerdemo/styler/AppStyleR.kt[AppStyleR.kt]
