@@ -16,6 +16,16 @@ StyleR comes with many useful attributes. But holding dependency to any library 
 "backgroundRadius": View background corner radius in dp
 "backgroundBorderWidth": View border width in dp
 "elevation": View elevation in dp
+"padding": View padding in dp
+"paddingTop": View top padding in dp
+"paddingBottom": View bottom padding in dp
+"paddingStart": View start/left padding in dp
+"paddingEnd": View end/right padding in dp
+"margin": View margin in dp
+"marginTop": View top margin in dp
+"marginBottom": View bottom margin in dp
+"marginStart": View start/left margin in dp
+"marginEnd": View end/right margin in dp
 ```
 
 * Any View extends Text View (Thus can be use for buttons too):
@@ -27,12 +37,14 @@ StyleR comes with many useful attributes. But holding dependency to any library 
 "textColor": Text color from colors.json
 "disabledTextColor": Disabled text color from colors.json
 "pressedTextColor": Pressed text color from colors.json
+"textAllCaps": Is all caps text enabled -> true/false
 ```
 
 * Button:
 
 ```bourne
 "style": Style name which provides by styles.json
+and all attributes of TextView & View
 ```
 
 ## Implement Your Attributes
